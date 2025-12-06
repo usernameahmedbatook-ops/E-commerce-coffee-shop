@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - A.BATOOK Coffee Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="icon" type="image/x-icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">A.<span>BATOOK</span> <span class="coffee-text">Coffee</span></a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a></li>
+                </ul>
+
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Checkout</h1>
+            <p>Complete your order with secure payment</p>
+        </div>
+    </section>
+
+    <!-- Checkout Progress -->
+    <section class="checkout-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Cart</div>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Information</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Payment</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="section checkout-section">
+        <div class="container">
+            <div class="checkout-container">
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <div class="summary-header">
+                        <h2>Order Summary</h2>
+                        <a href="cart.html" class="edit-cart">
+                            <i class="fas fa-edit"></i> Edit Cart
+                        </a>
+                    </div>
+
+                    <div class="order-items" id="checkout-items">
+                        <!-- Cart items will be loaded by JavaScript -->
+                    </div>
+
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span>$<span id="checkout-subtotal">0.00</span></span>
+                        </div>
+
+                        <div class="total-row">
+                            <span>Shipping</span>
+                            <span>$<span id="checkout-shipping">5.00</span></span>
+                        </div>
+
+                        <div class="total-row">
+                            <span>Tax</span>
+                            <span>$<span id="checkout-tax">0.00</span></span>
+                        </div>
+
+                        <div class="total-row discount-row">
+                            <span>Discount</span>
+                            <span>-$<span id="checkout-discount">0.00</span></span>
+                        </div>
+
+                        <div class="total-row final-total">
+                            <span>Total</span>
+                            <span>$<span id="checkout-total">0.00</span></span>
+                        </div>
+                    </div>
+
+                    <div class="shipping-info">
+                        <h3><i class="fas fa-shipping-fast"></i> Shipping Info</h3>
+                        <p>Orders ship within 24 hours</p>
+                        <p>Free shipping on orders over $50</p>
+                        <p>Estimated delivery: 3-5 business days</p>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <h2>Shipping Information</h2>
+
+                        <div class="form-section">
+                            <h3>Contact Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name *</label>
+                                    <input type="text" id="first-name" name="first-name" class="form-control" required>
+                                    <div class="error-message" id="first-name-error"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="last-name">Last Name *</label>
+                                    <input type="text" id="last-name" name="last-name" class="form-control" required>
+                                    <div class="error-message" id="last-name-error"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                                <div class="error-message" id="email-error"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                                <div class="error-message" id="phone-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Shipping Address</h3>
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" name="address" class="form-control" required>
+                                <div class="error-message" id="address-error"></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" class="form-control" required>
+                                    <div class="error-message" id="city-error"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="zip">ZIP Code *</label>
+                                    <input type="text" id="zip" name="zip" class="form-control" required>
+                                    <div class="error-message" id="zip-error"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <select id="country" name="country" class="form-control" required>
+                                    <option value="">Select Country</option>
+                                    <option value="Egypt" selected>Egypt</option>
+                                    <option value="USA">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="Australia">Australia</option>
+                                    <option value="Germany">Germany</option>
+                                    <option value="France">France</option>
+                                </select>
+                                <div class="error-message" id="country-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Shipping Method</h3>
+                            <div class="shipping-options">
+                                <div class="shipping-option">
+                                    <input type="radio" id="standard" name="shipping" value="standard" checked>
+                                    <label for="standard">
+                                        <div class="option-content">
+                                            <span class="option-name">Standard Shipping</span>
+                                            <span class="option-desc">3-5 business days</span>
+                                        </div>
+                                        <span class="option-price">$5.00</span>
+                                    </label>
+                                </div>
+
+                                <div class="shipping-option">
+                                    <input type="radio" id="express" name="shipping" value="express">
+                                    <label for="express">
+                                        <div class="option-content">
+                                            <span class="option-name">Express Shipping</span>
+                                            <span class="option-desc">1-2 business days</span>
+                                        </div>
+                                        <span class="option-price">$12.00</span>
+                                    </label>
+                                </div>
+
+                                <div class="shipping-option">
+                                    <input type="radio" id="pickup" name="shipping" value="pickup">
+                                    <label for="pickup">
+                                        <div class="option-content">
+                                            <span class="option-name">Store Pickup</span>
+                                            <span class="option-desc">Pick up at our shop</span>
+                                        </div>
+                                        <span class="option-price">FREE</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Payment Method</h3>
+                            <div class="payment-methods">
+                                <div class="payment-method">
+                                    <input type="radio" id="credit-card" name="payment" value="credit-card" checked>
+                                    <label for="credit-card">
+                                        <i class="far fa-credit-card"></i>
+                                        <span>Credit Card</span>
+                                    </label>
+                                </div>
+
+                                <div class="payment-method">
+                                    <input type="radio" id="paypal" name="payment" value="paypal">
+                                    <label for="paypal">
+                                        <i class="fab fa-paypal"></i>
+                                        <span>PayPal</span>
+                                    </label>
+                                </div>
+
+                                <div class="payment-method">
+                                    <input type="radio" id="cash" name="payment" value="cash">
+                                    <label for="cash">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <span>Cash on Delivery</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="payment-details" id="credit-card-details">
+                                <div class="form-group">
+                                    <label for="card-number">Card Number *</label>
+                                    <input type="text" id="card-number" name="card-number" class="form-control"
+                                        placeholder="1234 5678 9012 3456" maxlength="19">
+                                    <div class="error-message" id="card-number-error"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiry">Expiry Date *</label>
+                                        <input type="text" id="expiry" name="expiry" class="form-control"
+                                            placeholder="MM/YY" maxlength="5">
+                                        <div class="error-message" id="expiry-error"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cvc">CVC *</label>
+                                        <input type="text" id="cvc" name="cvc" class="form-control" placeholder="123"
+                                            maxlength="4">
+                                        <div class="error-message" id="cvc-error"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="card-name">Name on Card *</label>
+                                    <input type="text" id="card-name" name="card-name" class="form-control">
+                                    <div class="error-message" id="card-name-error"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Additional Information</h3>
+                            <div class="form-group">
+                                <label for="notes">Order Notes (Optional)</label>
+                                <textarea id="notes" name="notes" class="form-control" rows="3"
+                                    placeholder="Special instructions for your order..."></textarea>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="save-info" name="save-info">
+                                <label for="save-info">Save this information for next time</label>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="newsletter" name="newsletter" checked>
+                                <label for="newsletter">Subscribe to our newsletter</label>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <label for="terms">I agree to the <a href="#">Terms & Conditions</a> *</label>
+                                <div class="error-message" id="terms-error"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn checkout-btn">
+                            <i class="fas fa-lock"></i> Complete Order - $<span id="checkout-button-total">0.00</span>
+                        </button>
+
+                        <p class="secure-checkout">
+                            <i class="fas fa-shield-alt"></i> Secure checkout • Your information is protected
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Badges -->
+    <section class="security-badges">
+        <div class="container">
+            <div class="badges-grid">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Payment</h3>
+                    <p>256-bit SSL encryption</p>
+                </div>
+
+                <div class="badge">
+                    <i class="fas fa-lock"></i>
+                    <h3>Privacy Protected</h3>
+                    <p>Your data is safe with us</p>
+                </div>
+
+                <div class="badge">
+                    <i class="fas fa-undo"></i>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy</p>
+                </div>
+
+                <div class="badge">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>We're here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">A.<span>BATOOK</span> <span class="coffee-text">Coffee</span></a>
+                    <p>Artisanal coffee crafted with passion since 2015. We bring the world's finest beans to your cup.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Menu</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Downtown</li>
+                        <li><i class="fas fa-phone"></i> +20 115 691 1917</li>
+                        <li><i class="fas fa-phone"></i> +20 110 577 4884</li>
+                        <li><i class="fas fa-envelope"></i> ahmedbatook@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 6:00 AM - 10:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 A.BATOOK Coffee Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="order-confirmation">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Confirmed!</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Thank you for your order!</h3>
+                <p>Your order has been successfully placed and is being processed.</p>
+
+                <div class="order-details">
+                    <p><strong>Order ID:</strong> <span id="order-id">AB-${Date.now().toString().slice(-6)}</span></p>
+                    <p><strong>Estimated Delivery:</strong> <span id="delivery-date">3-5 business days</span></p>
+                    <p><strong>Total Amount:</strong> $<span id="order-total">0.00</span></p>
+                    <p>A confirmation email has been sent to <span id="customer-email">your@email.com</span></p>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="index.html" class="btn">Continue Shopping</a>
+                    <a href="#" class="btn btn-secondary" id="print-receipt">
+                        <i class="fas fa-print"></i> Print Receipt
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>

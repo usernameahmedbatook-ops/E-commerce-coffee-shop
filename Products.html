@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products - A.BATOOK Coffee Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="icon" type="image/x-icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+</head>
+
+<body>
+    <!-- Cart Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">A.<span>BATOOK</span> <span class="coffee-text">Coffee</span></a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a></li>
+                </ul>
+
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Discover our carefully curated selection of premium coffees and delicious treats</p>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section featured-products-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>Our most popular coffee selections</p>
+            </div>
+            
+            <div class="featured-products-grid">
+                <div class="featured-product-card">
+                    <div class="product-image">
+                        <img src="Image/WhatsApp Image 2025-12-06 at 20.21.30_0bad6e11.jpg" alt="Macchiato">
+                    </div>
+                    <h3>Macchiato</h3>
+                    <p class="price">$9.99</p>
+                    <button class="btn add-featured-cart" 
+                            data-product="Macchiato" 
+                            data-price="9.99" 
+                            data-image="Image/WhatsApp Image 2025-12-06 at 20.21.30_0bad6e11.jpg">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="featured-product-card">
+                    <div class="product-image">
+                        <img src="Image/WhatsApp Image 2025-12-06 at 20.21.31_db75e209.jpg" alt="White Latte">
+                    </div>
+                    <h3>White Latte</h3>
+                    <p class="price">$9.99</p>
+                    <button class="btn add-featured-cart" 
+                            data-product="White Latte" 
+                            data-price="9.99" 
+                            data-image="Image/WhatsApp Image 2025-12-06 at 20.21.31_db75e209.jpg">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="featured-product-card">
+                    <div class="product-image">
+                        <img src="Image/WhatsApp Image 2025-12-06 at 20.21.31_e95bd6b9.jpg" alt="Americano">
+                    </div>
+                    <h3>Americano</h3>
+                    <p class="price">$9.99</p>
+                    <button class="btn add-featured-cart" 
+                            data-product="Americano" 
+                            data-price="9.99" 
+                            data-image="Image/WhatsApp Image 2025-12-06 at 20.21.31_e95bd6b9.jpg">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="featured-product-card">
+                    <div class="product-image">
+                        <img src="Image/WhatsApp Image 2025-12-06 at 20.21.31_41acd241.jpg" alt="Cappuccino">
+                    </div>
+                    <h3>Cappuccino</h3>
+                    <p class="price">$9.99</p>
+                    <button class="btn add-featured-cart" 
+                            data-product="Cappuccino" 
+                            data-price="9.99" 
+                            data-image="Image/WhatsApp Image 2025-12-06 at 20.21.31_41acd241.jpg">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="featured-product-card">
+                    <div class="product-image">
+                        <img src="Image/WhatsApp Image 2025-12-06 at 20.21.30_21f7785d.jpg" alt="Tea">
+                    </div>
+                    <h3>Tea</h3>
+                    <p class="price">$9.99</p>
+                    <button class="btn add-featured-cart" 
+                            data-product="Cappuccino" 
+                            data-price="9.99" 
+                            data-image="Image/WhatsApp Image 2025-12-06 at 20.21.31_41acd241.jpg">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="featured-product-card">
+                    <div class="product-image">
+                        <img src="Image/WhatsApp Image 2025-12-06 at 20.21.30_9b2c8d44.jpg" alt="Ice latte">
+                    </div>
+                    <h3>Ice latte</h3>
+                    <p class="price">$9.99</p>
+                    <button class="btn add-featured-cart" 
+                            data-product="Cappuccino" 
+                            data-price="9.99" 
+                            data-image="Image/WhatsApp Image 2025-12-06 at 20.21.31_41acd241.jpg">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Filter -->
+    <section class="section products-section">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-options">
+                    <span>Filter by:</span>
+                    <button class="filter-btn active" data-filter="all">All Products</button>
+                    <button class="filter-btn" data-filter="beans">Coffee Beans</button>
+                    <button class="filter-btn" data-filter="drinks">Hot Drinks</button>
+                    <button class="filter-btn" data-filter="pastries">Pastries</button>
+                </div>
+
+                <div class="sort-options">
+                    <select id="sort-by" class="sort-select">
+                        <option value="default">Sort by: Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-container">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+
+            <!-- Product Categories -->
+            <div class="product-categories">
+                <div class="category-card beans-category">
+                    <div class="category-content">
+                        <h3>Coffee Beans</h3>
+                        <p>Freshly roasted premium beans from around the world</p>
+                        <a href="#" class="btn btn-small" data-filter="beans">View All Beans</a>
+                    </div>
+                </div>
+
+                <div class="category-card drinks-category">
+                    <div class="category-content">
+                        <h3>Hot Drinks</h3>
+                        <p>Artisanal coffee drinks crafted by our baristas</p>
+                        <a href="#" class="btn btn-small" data-filter="drinks">View All Drinks</a>
+                    </div>
+                </div>
+
+                <div class="category-card pastries-category">
+                    <div class="category-content">
+                        <h3>Pastries</h3>
+                        <p>Freshly baked treats to complement your coffee</p>
+                        <a href="#" class="btn btn-small" data-filter="pastries">View All Pastries</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Types Info -->
+    <section class="section coffee-types-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Types of Coffee</h2>
+                <p>Learn about different coffee varieties</p>
+            </div>
+
+            <div class="coffee-types">
+                <div class="coffee-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Arabica</h3>
+                    <p>Smooth, sweet flavor with hints of sugar, fruit, and berries</p>
+                    <span class="type-tag">Most Popular</span>
+                </div>
+
+                <div class="coffee-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Robusta</h3>
+                    <p>Strong, full-bodied with higher caffeine content</p>
+                    <span class="type-tag">Strong</span>
+                </div>
+
+                <div class="coffee-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Liberica</h3>
+                    <p>Unique floral and fruity aroma with woody notes</p>
+                    <span class="type-tag">Rare</span>
+                </div>
+
+                <div class="coffee-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Excelsa</h3>
+                    <p>Tart, fruity profile that enhances blend complexity</p>
+                    <span class="type-tag">Unique</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brewing Guide -->
+    <section class="section brewing-section">
+        <div class="container">
+            <div class="brewing-guide">
+                <div class="brewing-content">
+                    <h2>Brewing Guide</h2>
+                    <p>Get the perfect cup every time with our expert tips</p>
+
+                    <div class="brewing-steps">
+                        <div class="brewing-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Measure</h3>
+                                <p>Use 2 tablespoons of coffee for every 6 ounces of water</p>
+                            </div>
+                        </div>
+
+                        <div class="brewing-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Grind</h3>
+                                <p>Grind beans just before brewing for maximum freshness</p>
+                            </div>
+                        </div>
+
+                        <div class="brewing-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Water</h3>
+                                <p>Use filtered water at 195-205°F (90-96°C)</p>
+                            </div>
+                        </div>
+
+                        <div class="brewing-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Brew</h3>
+                                <p>Brew for 4 minutes for optimal extraction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brewing-image">
+                    <div class="brewing-animation">
+                        <div class="coffee-drip"></div>
+                        <div class="coffee-drip delay-1"></div>
+                        <div class="coffee-drip delay-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">A.<span>BATOOK</span> <span class="coffee-text">Coffee</span></a>
+                    <p>Artisanal coffee crafted with passion since 2015. We bring the world's finest beans to your cup.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Menu</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Downtown</li>
+                        <li><i class="fas fa-phone"></i> +20 115 691 1917</li>
+                        <li><i class="fas fa-phone"></i> +20 110 577 4884</li>
+                        <li><i class="fas fa-envelope"></i> ahmedbatook@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 6:00 AM - 10:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 A.BATOOK Coffee Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+
+</html>

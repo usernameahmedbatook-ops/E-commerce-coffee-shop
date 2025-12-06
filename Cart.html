@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - A.BATOOK Coffee Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="icon" type="image/x-icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">A.<span>BATOOK</span> <span class="coffee-text">Coffee</span></a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="cart.html" class="cart-icon active">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a></li>
+                </ul>
+
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Your Shopping Cart</h1>
+            <p>Review your items and proceed to checkout</p>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="section cart-section">
+        <div class="container">
+            <div class="cart-container">
+                <div class="cart-header">
+                    <h2>Your Items</h2>
+                    <button class="btn btn-small clear-cart" id="clear-cart">
+                        <i class="fas fa-trash"></i> Clear Cart
+                    </button>
+                </div>
+
+                <div class="cart-content">
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items will be loaded by JavaScript -->
+                    </div>
+
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span>$<span id="cart-subtotal">0.00</span></span>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span>$<span id="cart-shipping">5.00</span></span>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span>$<span id="cart-tax">0.00</span></span>
+                            </div>
+
+                            <div class="summary-row discount-row">
+                                <span>Discount</span>
+                                <span>-$<span id="cart-discount">0.00</span></span>
+                            </div>
+
+                            <div class="summary-row total-row">
+                                <span>Total</span>
+                                <span>$<span id="cart-total">0.00</span></span>
+                            </div>
+                        </div>
+
+                        <div class="promo-code">
+                            <input type="text" id="promo-code" placeholder="Enter promo code">
+                            <button class="btn btn-small" id="apply-promo">Apply</button>
+                        </div>
+
+                        <a href="checkout.html" class="btn checkout-btn">
+                            <i class="fas fa-lock"></i> Proceed to Checkout
+                        </a>
+
+                        <div class="payment-methods">
+                            <p>Secure payment with:</p>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                                <i class="fab fa-apple-pay"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="continue-shopping">
+                    <a href="products.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- You Might Also Like -->
+    <section class="section recommendations-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>You Might Also Like</h2>
+                <p>Add these popular items to your order</p>
+            </div>
+
+            <div class="products-grid" id="recommended-products">
+                <!-- Recommended products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Tips -->
+    <section class="section tips-section">
+        <div class="container">
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Free Shipping</h3>
+                    <p>Free shipping on all orders over $50</p>
+                </div>
+
+                <div class="tip-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Special Offers</h3>
+                    <p>Use code "BATOOK10" for 10% off your first order</p>
+                </div>
+
+                <div class="tip-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Fresh Delivery</h3>
+                    <p>All coffee beans roasted within 48 hours of shipping</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">A.<span>BATOOK</span> <span class="coffee-text">Coffee</span></a>
+                    <p>Artisanal coffee crafted with passion since 2015. We bring the world's finest beans to your cup.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Menu</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Downtown</li>
+                        <li><i class="fas fa-phone"></i> +20 115 691 1917</li>
+                        <li><i class="fas fa-phone"></i> +20 110 577 4884</li>
+                        <li><i class="fas fa-envelope"></i> ahmedbatook@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 6:00 AM - 10:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 A.BATOOK Coffee Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Empty Cart Modal -->
+    <div class="modal" id="empty-cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Clear Cart</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Are you sure?</h3>
+                <p>This will remove all items from your cart. This action cannot be undone.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary cancel-clear">Cancel</button>
+                    <button class="btn confirm-clear">Yes, Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+
+</html>
