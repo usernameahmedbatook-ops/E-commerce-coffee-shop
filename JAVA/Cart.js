@@ -1,26 +1,32 @@
-// Cart Page JavaScript
-document.addEventListener('DOMContentLoaded', function () {
+// cart.js - SIMPLIFIED WORKING VERSION
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Cart page loaded');
+    
     // Display cart items
     displayCartItems();
-
-    // Display recommended products
-    displayRecommendedProducts();
-
-    // Setup cart functionality
-    setupCartFunctionality();
-
-    // Setup promo code functionality
-    setupPromoCode();
-
-    // Setup modal
-    setupModal();
+    
+    // Setup event listeners
+    setupEventListeners();
+    
+    // Update cart count
+    if (window.updateCartCount) {
+        updateCartCount();
+    }
 });
 
 // Display cart items
 function displayCartItems() {
     const cartItemsContainer = document.getElementById('cart-items');
-    if (!cartItemsContainer) return;
-
+    if (!cartItemsContainer) {
+        console.error('Cart items container not found!');
+        return;
+    }
+    
+    // Get cart
+    const cart = window.getCart ? getCart() : JSON.parse(localStorage.getItem('cart')) || [];
+    
+    console.log('Displaying cart items:', cart.length);
+    
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = `
             <div class="empty-cart">
@@ -33,245 +39,200 @@ function displayCartItems() {
         updateCartTotals();
         return;
     }
-
-    let itemsHTML = '';
+    
+    let html = '';
     cart.forEach((item, index) => {
-        itemsHTML += `
-            <div class="cart-item" style="animation-delay: ${index * 0.1}s">
+        const itemTotal = item.price * item.quantity;
+        html += `
+            <div class="cart-item" data-id="${item.id}">
                 <div class="cart-item-img">
-                    <img src="${item.image}" alt="${item.name}">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100?text=Coffee'">
                 </div>
                 <div class="cart-item-details">
                     <h4>${item.name}</h4>
-                    <p>Freshly roasted • Premium quality</p>
+                    <p>Premium quality • Fresh ingredients</p>
                 </div>
-                <div class="cart-item-price">
-                    $${item.price.toFixed(2)}
-                </div>
+                <div class="cart-item-price">$${item.price.toFixed(2)}</div>
                 <div class="quantity-controls">
-                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                    <button class="quantity-btn minus" data-id="${item.id}" data-quantity="${item.quantity - 1}">-</button>
                     <span class="quantity-display">${item.quantity}</span>
-                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    <button class="quantity-btn plus" data-id="${item.id}" data-quantity="${item.quantity + 1}">+</button>
                 </div>
-                <div class="cart-item-total">
-                    $${(item.price * item.quantity).toFixed(2)}
-                </div>
-                <button class="remove-item" onclick="removeFromCart(${item.id})">
+                <div class="cart-item-total">$${itemTotal.toFixed(2)}</div>
+                <button class="remove-item" data-id="${item.id}">
                     <i class="fas fa-trash"></i>
                 </button>
             </div>
         `;
     });
-
-    cartItemsContainer.innerHTML = itemsHTML;
+    
+    cartItemsContainer.innerHTML = html;
     updateCartTotals();
+    
+    // Add event listeners to quantity buttons
+    setupQuantityButtons();
+}
+
+// Setup quantity buttons
+function setupQuantityButtons() {
+    // Minus buttons
+    document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+        button.addEventListener('click', function() {
+            const productId = this.getAttribute('data-id');
+            updateQuantity(productId, -1);
+        });
+    });
+    
+    // Plus buttons
+    document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+        button.addEventListener('click', function() {
+            const productId = this.getAttribute('data-id');
+            updateQuantity(productId, 1);
+        });
+    });
+    
+    // Remove buttons
+    document.querySelectorAll('.remove-item').forEach(button => {
+        button.addEventListener('click', function() {
+            const productId = this.getAttribute('data-id');
+            removeItem(productId);
+        });
+    });
+}
+
+// Update quantity
+function updateQuantity(productId, change) {
+    console.log('Updating quantity:', productId, change);
+    
+    const cart = window.getCart ? getCart() : JSON.parse(localStorage.getItem('cart')) || [];
+    const itemIndex = cart.findIndex(item => item.id == productId);
+    
+    if (itemIndex !== -1) {
+        cart[itemIndex].quantity += change;
+        
+        if (cart[itemIndex].quantity < 1) {
+            cart.splice(itemIndex, 1);
+        }
+        
+        // Save cart
+        if (window.saveCart) {
+            saveCart(cart);
+        } else {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        
+        // Update display
+        displayCartItems();
+        
+        // Update cart count
+        if (window.updateCartCount) {
+            updateCartCount();
+        }
+    }
+}
+
+// Remove item
+function removeItem(productId) {
+    console.log('Removing item:', productId);
+    
+    const cart = window.getCart ? getCart() : JSON.parse(localStorage.getItem('cart')) || [];
+    const newCart = cart.filter(item => item.id != productId);
+    
+    // Save cart
+    if (window.saveCart) {
+        saveCart(newCart);
+    } else {
+        localStorage.setItem('cart', JSON.stringify(newCart));
+    }
+    
+    // Update display
+    displayCartItems();
+    
+    // Update cart count
+    if (window.updateCartCount) {
+        updateCartCount();
+    }
+    
+    // Show notification
+    if (window.showNotification) {
+        showNotification('Item removed from cart', 'info');
+    }
 }
 
 // Update cart totals
 function updateCartTotals() {
-    const subtotal = calculateCartTotal();
-    const tax = (parseFloat(subtotal) * 0.08).toFixed(2);
-    const shipping = parseFloat(subtotal) > 50 ? 0 : 5.00;
-    const discount = parseFloat(localStorage.getItem('cartDiscount') || 0);
-    const total = (parseFloat(subtotal) + parseFloat(tax) + shipping - discount).toFixed(2);
-
-    // Update all displays
-    document.getElementById('cart-subtotal').textContent = subtotal;
-    document.getElementById('cart-tax').textContent = tax;
-    document.getElementById('cart-shipping').textContent = shipping.toFixed(2);
-    document.getElementById('cart-discount').textContent = discount.toFixed(2);
-    document.getElementById('cart-total').textContent = total;
-
-    // Update shipping notice
-    if (parseFloat(subtotal) > 50) {
-        showNotification('Congratulations! You qualify for free shipping!', 'success');
-    }
+    const cart = window.getCart ? getCart() : JSON.parse(localStorage.getItem('cart')) || [];
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    const shipping = subtotal > 50 ? 0 : 5.00;
+    const tax = subtotal * 0.08;
+    const total = subtotal + shipping + tax;
+    
+    // Update display
+    const subtotalEl = document.getElementById('cart-subtotal');
+    const shippingEl = document.getElementById('cart-shipping');
+    const taxEl = document.getElementById('cart-tax');
+    const totalEl = document.getElementById('cart-total');
+    
+    if (subtotalEl) subtotalEl.textContent = subtotal.toFixed(2);
+    if (shippingEl) shippingEl.textContent = shipping.toFixed(2);
+    if (taxEl) taxEl.textContent = tax.toFixed(2);
+    if (totalEl) totalEl.textContent = total.toFixed(2);
 }
 
-// Display recommended products
-function displayRecommendedProducts() {
-    const recommendedContainer = document.getElementById('recommended-products');
-    if (!recommendedContainer) return;
-
-    // Get products not in cart
-    const cartIds = cart.map(item => item.id);
-    const availableProducts = products.filter(product => !cartIds.includes(product.id));
-    const recommendedProducts = availableProducts.slice(0, 4);
-
-    if (recommendedProducts.length === 0) {
-        recommendedContainer.innerHTML = '<p class="text-center">No recommendations available</p>';
-        return;
-    }
-
-    let productsHTML = '';
-    recommendedProducts.forEach(product => {
-        productsHTML += `
-            <div class="product-card">
-                <div class="product-img">
-                    <img src="${product.image}" alt="${product.name}">
-                </div>
-                <div class="product-info">
-                    <h4>${product.name}</h4>
-                    <p class="product-price">$${product.price.toFixed(2)}</p>
-                    <button class="btn add-to-cart" onclick="addToCart(${product.id}); displayCartItems(); displayRecommendedProducts();">
-                        <i class="fas fa-cart-plus"></i> Add to Cart
-                    </button>
-                </div>
-            </div>
-        `;
-    });
-
-    recommendedContainer.innerHTML = productsHTML;
-}
-
-// Setup cart functionality
-function setupCartFunctionality() {
+// Setup event listeners
+function setupEventListeners() {
     // Clear cart button
     const clearCartBtn = document.getElementById('clear-cart');
     if (clearCartBtn) {
-        clearCartBtn.addEventListener('click', function () {
-            const modal = document.getElementById('empty-cart-modal');
-            if (modal) {
-                modal.style.display = 'flex';
+        clearCartBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                localStorage.removeItem('cart');
+                displayCartItems();
+                
+                if (window.updateCartCount) {
+                    updateCartCount();
+                }
+                
+                if (window.showNotification) {
+                    showNotification('Cart cleared', 'info');
+                }
             }
         });
     }
-
-    // Checkout button
-    const checkoutBtn = document.querySelector('.checkout-btn');
-    if (checkoutBtn) {
-        checkoutBtn.addEventListener('click', function (e) {
-            if (cart.length === 0) {
-                e.preventDefault();
-                showNotification('Your cart is empty. Add items before checking out.', 'warning');
-            }
-        });
-    }
-}
-
-// Setup promo code functionality
-function setupPromoCode() {
+    
+    // Promo code
     const applyPromoBtn = document.getElementById('apply-promo');
-    const promoInput = document.getElementById('promo-code');
-
-    if (!applyPromoBtn || !promoInput) return;
-
-    applyPromoBtn.addEventListener('click', function () {
-        const promoCode = promoInput.value.trim().toUpperCase();
-
-        if (!promoCode) {
-            showNotification('Please enter a promo code', 'warning');
-            return;
-        }
-
-        // Valid promo codes
-        const validPromoCodes = {
-            'BATOOK10': 0.10, // 10% discount
-            'WELCOME15': 0.15, // 15% discount
-            'FREESHIP': 'free_shipping' // Free shipping
-        };
-
-        if (validPromoCodes[promoCode]) {
-            const discount = validPromoCodes[promoCode];
-
-            if (discount === 'free_shipping') {
-                // Store free shipping in localStorage
-                localStorage.setItem('freeShipping', 'true');
-                localStorage.setItem('cartDiscount', '0');
-                showNotification('Free shipping applied!', 'success');
+    if (applyPromoBtn) {
+        applyPromoBtn.addEventListener('click', function() {
+            const promoInput = document.getElementById('promo-code');
+            const promoCode = promoInput.value.trim().toUpperCase();
+            
+            if (promoCode === 'BATOOK10') {
+                // Calculate 10% discount
+                const cart = window.getCart ? getCart() : JSON.parse(localStorage.getItem('cart')) || [];
+                const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                const discount = subtotal * 0.10;
+                
+                // Update UI
+                document.getElementById('cart-discount').textContent = discount.toFixed(2);
+                
+                // Update total
+                const shipping = subtotal > 50 ? 0 : 5.00;
+                const tax = subtotal * 0.08;
+                const total = subtotal + shipping + tax - discount;
+                document.getElementById('cart-total').textContent = total.toFixed(2);
+                
+                // Show message
+                alert('Promo code applied! You saved $' + discount.toFixed(2));
+                
+                // Disable promo field
+                promoInput.disabled = true;
+                this.disabled = true;
+                this.textContent = 'Applied';
             } else {
-                // Calculate discount amount
-                const subtotal = parseFloat(calculateCartTotal());
-                const discountAmount = subtotal * discount;
-                localStorage.setItem('cartDiscount', discountAmount.toString());
-                localStorage.setItem('freeShipping', 'false');
-                showNotification(`$${discountAmount.toFixed(2)} discount applied!`, 'success');
+                alert('Invalid promo code. Try "BATOOK10" for 10% off!');
+                promoInput.focus();
             }
-
-            // Save promo code
-            localStorage.setItem('appliedPromo', promoCode);
-
-            // Update totals
-            updateCartTotals();
-
-            // Disable input and button
-            promoInput.disabled = true;
-            applyPromoBtn.disabled = true;
-            applyPromoBtn.textContent = 'Applied';
-            applyPromoBtn.style.backgroundColor = '#4CAF50';
-
-        } else {
-            showNotification('Invalid promo code', 'warning');
-            promoInput.classList.add('error');
-
-            setTimeout(() => {
-                promoInput.classList.remove('error');
-            }, 2000);
-        }
-    });
-
-    // Check for previously applied promo
-    const appliedPromo = localStorage.getItem('appliedPromo');
-    if (appliedPromo) {
-        promoInput.value = appliedPromo;
-        promoInput.disabled = true;
-        applyPromoBtn.disabled = true;
-        applyPromoBtn.textContent = 'Applied';
-        applyPromoBtn.style.backgroundColor = '#4CAF50';
-    }
-}
-
-// Setup modal
-function setupModal() {
-    const modal = document.getElementById('empty-cart-modal');
-    if (!modal) return;
-
-    // Close modal buttons
-    const closeBtn = modal.querySelector('.modal-close');
-    const cancelBtn = modal.querySelector('.cancel-clear');
-
-    if (closeBtn) {
-        closeBtn.addEventListener('click', () => {
-            modal.style.display = 'none';
         });
     }
-
-    if (cancelBtn) {
-        cancelBtn.addEventListener('click', () => {
-            modal.style.display = 'none';
-        });
-    }
-
-    // Confirm clear cart
-    const confirmBtn = modal.querySelector('.confirm-clear');
-    if (confirmBtn) {
-        confirmBtn.addEventListener('click', () => {
-            // Clear cart
-            cart = [];
-            updateCartCount();
-            localStorage.setItem('cart', JSON.stringify(cart));
-
-            // Clear promo codes
-            localStorage.removeItem('appliedPromo');
-            localStorage.removeItem('cartDiscount');
-            localStorage.removeItem('freeShipping');
-
-            // Update display
-            displayCartItems();
-            displayRecommendedProducts();
-
-            // Close modal
-            modal.style.display = 'none';
-
-            // Show notification
-            showNotification('Cart cleared successfully', 'success');
-        });
-    }
-
-    // Close modal when clicking outside
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-        }
-    });
 }
